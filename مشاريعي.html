@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشاريعي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#faf9fd;--card:#fff;--text:#231f33;--muted:#6f6a85;--line:#e6e2f0;--accent:#6b4fd8;--on:#fff;--soft:#f0ecfc;--star:#e0a100;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root[data-theme="dark"]{--bg:#15131f;--card:#1e1b2c;--text:#f0eefa;--muted:#a09bb8;--line:#2e2a42;--accent:#a08aff;--on:#15131f;--soft:#2a2540;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;min-height:100vh;overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.15rem;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.logo i{font-style:normal;color:var(--accent)}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:10px 20px;font-weight:700;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.icon{background:var(--card);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;font-size:1.05rem}
+.nav-r{display:flex;gap:10px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 80px}
+.hero{padding:56px 0 24px}
+.hero h1{font-size:clamp(2.4rem,7vw,3.8rem);line-height:1.15;margin:0 0 10px;font-weight:800}
+.hero p{color:var(--muted);font-size:1.1rem;margin:0;max-width:480px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:22px 0 30px;color:var(--muted)}
+.stat{display:flex;align-items:baseline;gap:6px}
+.stat b{font-size:1.25rem;font-weight:800;color:var(--text)}
+.stat span{font-size:.95rem}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.search{flex:1;min-width:220px}
+.search input{width:100%;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.search input:focus,dialog input:focus,dialog textarea:focus,dialog select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 18px;white-space:nowrap;color:var(--muted)}
+.chip.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.banner{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative}
+.game .banner,.game .dban{background:#ece6fc}
+.app .banner,.app .dban{background:#e5e9fb}
+.web .banner,.web .dban{background:#efe6f7}
+.other .banner,.other .dban{background:#f1eef6}
+:root[data-theme="dark"] .game .banner,:root[data-theme="dark"] .game .dban,:root[data-theme="dark"] .app .banner,:root[data-theme="dark"] .app .dban,:root[data-theme="dark"] .web .banner,:root[data-theme="dark"] .web .dban,:root[data-theme="dark"] .other .banner,:root[data-theme="dark"] .other .dban{background:var(--soft)}
+.banner img,.dban img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--card);color:var(--accent);font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 12px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1.2rem;font-weight:800}
+.card p{margin:0;color:var(--muted);flex:1;font-size:.95rem}
+.meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin-top:4px}
+.stars{direction:ltr;color:var(--line);letter-spacing:1px;font-size:1.05rem}
+.stars .on{color:var(--star)}
+.empty{text-align:center;color:var(--muted);padding:70px 10px;border:1px dashed var(--line);border-radius:16px}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--text);width:min(560px,94vw);max-height:90vh;padding:0;font-family:inherit;box-shadow:0 20px 60px rgba(35,31,51,.22);overflow:auto}
+dialog::backdrop{background:rgba(20,16,36,.5)}
+.pad{padding:22px}
+.dban{height:150px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.x{position:absolute;top:12px;inset-inline-end:12px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
+.big{display:flex;align-items:center;gap:12px;margin:10px 0}
+.big b{font-size:2rem;font-weight:800}
+h4{margin:22px 0 10px}
+.rev{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rev .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+.rev .h small{color:var(--muted);font-weight:400;margin-inline-start:auto}
+.rev p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rev button{background:none;border:0;color:var(--muted);font-size:.8rem}
+.pick{display:flex;direction:ltr;gap:2px;margin-bottom:8px;justify-content:flex-end}
+.pick button{background:none;border:0;font-size:2rem;line-height:1;color:var(--line);padding:0 2px}
+.pick button.on{color:var(--star)}
+label{display:block;font-size:.9rem;font-weight:700;margin:14px 0 5px}
+dialog input,dialog textarea,dialog select{width:100%;font:inherit;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+textarea{min-height:84px;resize:vertical}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.err{color:#d33;font-size:.85rem;min-height:1.2em;margin-top:6px}
+.note{color:var(--muted);font-size:.9rem}
+@media (min-width:760px){dialog{width:min(640px,92vw)}}
+@media (min-width:1100px){.wrap{max-width:1160px}.hero{padding:72px 0 30px}.grid{gap:24px}}
+@media (max-width:760px){
+  nav{padding:10px 14px}
+  .wrap{padding:0 14px 60px}
+  .hero{padding:36px 0 14px}
+  .stats{gap:16px;margin:16px 0 22px}
+  .tools{flex-direction:column;align-items:stretch;gap:10px}
+  .search{min-width:0}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .banner{height:170px}
+  dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;border-radius:20px 20px 0 0}
+  .pad{padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+  .dban{height:170px}
+  .btn,.chip,.icon{min-height:44px}
+  .icon{width:44px}
+  .x{width:40px;height:40px}
+  .actions .btn{flex:1}
+  input,textarea,select{font-size:16px!important}
+}
+@media (max-width:760px){
+  .chips{flex-wrap:wrap;overflow:visible}
+  .chip{padding:6px 14px}
+  .big,.rev .h{flex-wrap:wrap}
+  dialog{overscroll-behavior:contain}
+}
+h2,h3,.card p,.rev p{overflow-wrap:anywhere}
+.wrap,.tools,.search{min-width:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><i>✦</i> مشاريعي</div>
+  <div class="nav-r"><button class="btn" id="addBtn" hidden>＋ مشروع جديد</button><button class="icon" id="theme" aria-label="الوضع">🌓</button></div>
+</nav>
+<div class="wrap">
+  <section class="hero">
+    <h1>مشاريعي</h1>
+    <p>ألعاب وتطبيقات ومواقع سويتها. جرّبها وقيّمها واكتب رأيك.</p>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <div class="search"><input id="q" placeholder="🔍 ابحث في المشاريع…"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+</div>
+
+<dialog id="dlg"><div class="pad">
+  <h2 style="margin:0">مشروع جديد</h2>
+  <label>الاسم</label><input id="fTitle" maxlength="60">
+  <label>النوع</label>
+  <select id="fType"><option value="game">🎮 لعبة</option><option value="app">📱 تطبيق</option><option value="web">🌐 موقع</option><option value="other">✨ أخرى</option></select>
+  <label>وصف قصير</label><textarea id="fDesc" maxlength="300"></textarea>
+  <label>الرابط (اختياري)</label><input id="fLink" dir="ltr" placeholder="https://...">
+  <label>إيموجي (اختياري)</label><input id="fEmoji" maxlength="4" placeholder="🎮">
+  <label>صورة اللعبة / المشروع (اختياري)</label><input id="fImg" type="file" accept="image/*">
+  <div class="err" id="err"></div>
+  <div class="actions"><button class="btn ghost" id="cancel">إلغاء</button><button class="btn" id="save">حفظ</button></div>
+</div></dialog>
+
+<dialog id="det"></dialog>
+<dialog id="lock"></dialog>
+
+<script>
+const TYPES={all:"الكل",game:"🎮 ألعاب",app:"📱 تطبيقات",web:"🌐 مواقع",other:"✨ أخرى"};
+const LABEL={game:"لعبة",app:"تطبيق",web:"موقع",other:"أخرى"};
+const DEF={game:"🎮",app:"📱",web:"🌐",other:"✨"};
+let items=[],filter="all",search="",isOwner=false,coll=null,rcoll=null,loaded=false;
+let rdocs={},myId=null,userCap=null,names={},openPid=null,pick=0,admin=false,lockH=null,lcoll=null;
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("q").oninput=e=>{search=e.target.value.trim().toLowerCase();render()};
+
+function info(pid){
+  const vals=[],revs=[];
+  for(const uid in rdocs){const d=rdocs[uid],s=d.r&&d.r[pid],c=d.c&&d.c[pid];
+    if(s)vals.push(s);
+    if(c&&c.t)revs.push({uid,s:s||0,t:c.t,ts:c.ts||0});
+  }
+  const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+  revs.sort((a,b)=>b.ts-a.ts);
+  return{avg,n:vals.length,revs};
+}
+function stars(v){const s=el("span","stars");for(let i=1;i<=5;i++){const x=el("span",i<=Math.round(v)?"on":"","★");s.appendChild(x)}return s}
+
+function renderChips(){const c=$("chips");c.textContent="";for(const k in TYPES){const b=el("button","chip"+(k===filter?" on":""),TYPES[k]);b.onclick=()=>{filter=k;renderChips();render()};c.appendChild(b)}}
+function renderStats(){
+  const s=$("stats");s.textContent="";if(!items.length)return;
+  for(const [k,l] of [["all","مشروع"],["game","لعبة"],["app","تطبيق"],["web","موقع"]]){
+    const n=k==="all"?items.length:items.filter(i=>i.type===k).length;if(k!=="all"&&!n)continue;
+    const d=el("div","stat");d.append(el("b",null,n),el("span",null,l));s.appendChild(d);
+  }
+}
+function render(){
+  renderStats();
+  const g=$("grid");g.textContent="";
+  const list=items.filter(i=>(filter==="all"||i.type===filter)&&(!search||((i.title||"")+" "+(i.desc||"")).toLowerCase().includes(search)));
+  const e=$("empty");e.hidden=list.length>0;
+  e.textContent=!loaded?"جاري التحميل…":(items.length?"ما لقيت مشاريع مطابقة":(admin?"ما أضفت أي مشروع للحين، اضغط «مشروع جديد» وابدأ ✨":"لا توجد مشاريع بعد"));
+  list.forEach((p,i)=>{
+    const t=DEF[p.type]?p.type:"other",f=info(p.id);
+    const d=el("div","card "+t);d.style.animationDelay=(i*60)+"ms";d.onclick=()=>openDetail(p.id);
+    const bn=el("div","banner");bn.append(el("span",null,p.emoji||DEF[t]));
+    if(p.img){const im=el("img");im.src=p.img;im.alt="";bn.appendChild(im)}
+    bn.appendChild(el("div","badge",LABEL[t]));
+    const bd=el("div","body");
+    const m=el("div","meta");m.appendChild(stars(f.avg));
+    m.append(el("span",null,f.n?f.avg.toFixed(1)+" ("+f.n+")":"بدون تقييم"));
+    if(f.revs.length)m.appendChild(el("span",null,"💬 "+f.revs.length));
+    bd.append(el("h3",null,p.title),el("p",null,p.desc||""),m);
+    d.append(bn,bd);g.appendChild(d);
+  });
+}
+
+function openDetail(pid){openPid=pid;pick=0;drawDetail();const d=$("det");if(!d.open)d.showModal()}
+async function loadNames(ids){
+  const need=ids.filter(i=>!(i in names));if(!need.length||!userCap)return;
+  try{const ps=await userCap.profiles(need);need.forEach(i=>names[i]=(ps[i]&&ps[i].name)||"");if($("det").open)drawDetail(true)}catch(e){need.forEach(i=>names[i]="")}
+}
+function drawDetail(keep){
+  const p=items.find(x=>x.id===openPid),d=$("det");
+  if(!p){if(d.open)d.close();return}
+  const keepText=keep&&$("rText")?$("rText").value:"";
+  d.textContent="";
+  const t=DEF[p.type]?p.type:"other",f=info(p.id);
+  const wrap=el("div",t);
+  const ban=el("div","dban");ban.append(el("span",null,p.emoji||DEF[t]));
+  if(p.img){const im=el("img");im.src=p.img;im.alt="";ban.appendChild(im)}
+  const x=el("button","x","✕");x.onclick=()=>d.close();ban.appendChild(x);
+  const pad=el("div","pad");
+  pad.append(el("h2",null,p.title),el("p","note",p.desc||""));
+  if(p.link&&/^https?:\/\//i.test(p.link)){const a=el("a","btn","افتح المشروع ↗");a.href=p.link;a.target="_blank";a.rel="noopener noreferrer";a.style.cssText="display:inline-block;text-decoration:none;margin-top:6px";pad.appendChild(a)}
+  if(admin){const dp=el("button","btn ghost","🗑 حذف المشروع");dp.style.marginInlineStart="8px";dp.onclick=delProject;pad.appendChild(dp)}
+  const big=el("div","big");big.append(el("b",null,f.n?f.avg.toFixed(1):"—"),stars(f.avg),el("span","note",f.n?f.n+" تقييم":"كن أول من يقيّم"));
+  pad.appendChild(big);
+  // form
+  pad.appendChild(el("h4",null,"قيّم واكتب رأيك"));
+  const mine=(rdocs[myId]||{});const mineS=mine.r&&mine.r[p.id]||0;
+  if(!pick)pick=mineS;
+  const pk=el("div","pick");
+  for(let n=1;n<=5;n++){const b=el("button",n<=pick?"on":"","★");b.onclick=()=>{pick=n;drawDetail(true)};pk.appendChild(b)}
+  const ta=el("textarea");ta.id="rText";ta.maxlength=400;ta.placeholder="اكتب رأيك بالمشروع…";ta.value=keepText||((mine.c&&mine.c[p.id]&&mine.c[p.id].t)||"");
+  const er=el("div","err");
+  const sb=el("button","btn","إرسال");
+  sb.onclick=()=>submit(p.id,ta.value.trim().slice(0,400),er);
+  const ac=el("div","actions");ac.appendChild(sb);
+  pad.append(pk,ta,er,ac);
+  // reviews
+  pad.appendChild(el("h4",null,"الآراء ("+f.revs.length+")"));
+  if(!f.revs.length)pad.appendChild(el("div","note","ما في آراء للحين."));
+  f.revs.forEach(r=>{
+    const c=el("div","rev"),h=el("div","h");
+    h.append(el("span",null,names[r.uid]||(r.uid===myId?"أنت":"زائر")));
+    if(r.s)h.appendChild(stars(r.s));
+    if(r.ts)h.appendChild(el("small",null,new Date(r.ts).toLocaleDateString("ar")));
+    c.append(h,el("p",null,r.t));
+    if(admin||r.uid===myId){const dl=el("button",null,"حذف الرأي");dl.onclick=()=>delRev(r.uid,p.id);c.appendChild(dl)}
+    pad.appendChild(c);
+  });
+  wrap.append(ban,pad);d.appendChild(wrap);
+  loadNames(f.revs.map(r=>r.uid));
+}
+async function submit(pid,text,er){
+  if(!rcoll||!myId){er.textContent="لازم تسجّل دخولك عشان تقيّم";return}
+  if(!pick){er.textContent="اختر عدد النجوم أول";return}
+  const m=rdocs[myId]||{},r={...(m.r||{}),[pid]:pick},c={...(m.c||{})};
+  if(text)c[pid]={t:text,ts:Date.now()};else delete c[pid];
+  try{await rcoll.doc(myId).set({r,c});er.textContent=""}catch(e){er.textContent="التقييم متاح فقط لمن عندهم صلاحية المشاركة"}
+}
+async function delRev(uid,pid){
+  if(!confirm("حذف هذا الرأي؟"))return;
+  const m=rdocs[uid]||{},c={...(m.c||{})};delete c[pid];
+  try{await rcoll.doc(uid).set({r:m.r||{},c})}catch(e){alert("تعذر الحذف")}
+}
+
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,700/im.width,500/im.height),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.75))};im.onerror=no;im.src=u})}
+async function delProject(){const p=items.find(x=>x.id===openPid);if(!p||!confirm("حذف «"+p.title+"» نهائياً؟"))return;try{await coll.doc(p.id).delete();$("det").close()}catch(e){alert("تعذر الحذف")}}
+$("addBtn").onclick=()=>{if(!admin){openLock();return}["fTitle","fDesc","fLink","fEmoji","fImg"].forEach(i=>$(i).value="");$("err").textContent="";$("dlg").showModal()};
+$("cancel").onclick=()=>$("dlg").close();
+$("save").onclick=async()=>{
+  const title=$("fTitle").value.trim(),link=$("fLink").value.trim();
+  if(!title){$("err").textContent="اكتب اسم المشروع";return}
+  if(link&&!/^https?:\/\//i.test(link)){$("err").textContent="الرابط لازم يبدأ بـ https://";return}
+  let img="";
+  try{const f=$("fImg").files[0];if(f)img=await shrink(f)}catch(e){$("err").textContent="تعذر قراءة الصورة";return}
+  try{await coll.doc().set({title,type:$("fType").value,desc:$("fDesc").value.trim(),link,emoji:$("fEmoji").value.trim(),img,created:Date.now()});$("dlg").close()}
+  catch(e){$("err").textContent="تعذر الحفظ — تأكد إنك صاحب الصفحة"}
+};
+
+let lockReady=false;
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("projects-salt:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function unlock(){admin=true;$("lock").close();$("addBtn").hidden=false;render();if($("det").open)drawDetail(true)}
+function openLock(){
+  if(!isOwner)return;
+  if(!lockReady){alert("لحظة، جاري التحميل… جرّب مرة ثانية");return}
+  const d=$("lock"),first=!lockH;d.textContent="";
+  const pad=el("div","pad");
+  const inp=el("input");inp.type="password";inp.autocomplete="off";inp.placeholder=first?"اكتب رمز جديد (٨ أحرف أو أكثر)":"الرمز";
+  const er=el("div","err");
+  const ok=el("button","btn",first?"حفظ الرمز":"دخول");
+  const no=el("button","btn ghost","إلغاء");no.onclick=()=>d.close();
+  ok.onclick=async()=>{
+    const v=inp.value;
+    if(first){
+      if(v.length<8){er.textContent="الرمز لازم ٨ أحرف على الأقل";return}
+      try{const h=await sha(v);await lcoll.doc("lock").set({h});lockH=h;unlock()}catch(e){er.textContent="تعذر حفظ الرمز"}
+    }else{
+      if(await sha(v)===lockH)unlock();else er.textContent="الرمز غلط";
+    }
+  };
+  inp.onkeydown=e=>{if(e.key==="Enter")ok.click()};
+  const ac=el("div","actions");ac.append(no,ok);
+  pad.append(el("h3",null,first?"حدد رمز الدخول":"أدخل الرمز"),inp,er,ac);
+  d.appendChild(pad);d.showModal();
+}
+let taps=0,tapT=0;
+document.querySelector(".logo").onclick=()=>{const n=Date.now();taps=n-tapT<1500?taps+1:1;tapT=n;if(taps>=5){taps=0;openLock()}};
+if(location.hash==="#admin")setTimeout(openLock,2500);
+
+renderChips();render();
+(async()=>{
+  try{
+    userCap=await claude.use("user");
+    isOwner=userCap?userCap.isOwner():false;
+    myId=userCap?await userCap.id():null;
+    $("addBtn").hidden=true;
+    const db=await claude.use("db");
+    if(!db){loaded=true;render();return}
+    coll=db.collection("projects");rcoll=db.collection("ratings");lcoll=db.collection("settings");
+    lcoll.onSnapshot(s=>{lockH=null;s.docs.forEach(d=>{if(d.id==="lock")lockH=(d.data()||{}).h||null});lockReady=true},()=>{});
+    rcoll.onSnapshot(s=>{rdocs={};s.docs.forEach(d=>{rdocs[d.id]=d.data()||{}});render();if($("det").open)drawDetail(true)},()=>{});
+    const timer=setTimeout(()=>{loaded=true;render()},10000);
+    coll.orderBy("created","desc").onSnapshot(s=>{clearTimeout(timer);loaded=true;items=s.docs.map(d=>({id:d.id,...d.data()}));render();if($("det").open)drawDetail(true)},()=>{clearTimeout(timer);loaded=true;render()});
+  }catch(e){loaded=true;render()}
+})();
+</script>
+</body>
+</html>
